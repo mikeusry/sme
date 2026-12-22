@@ -18,6 +18,6 @@ This repo is a **frontend**. Commerce is remote.
 
 - `docker-compose.yml` builds `./backend` — that folder is gone
 - `ROADMAP.md`, `TODO-NEXT-SESSION.md`, `SESSION_SUMMARY.md` are 2026-02 leftovers
-- `.env.example` still lists Stripe keys. Checkout is pay-at-pickup.
+- `Current checkout uses hosted Stripe payment. Preserve this flow.
 
 Do not `docker-compose up`. Do not stand up localhost:9000. Do not restore a local Medusa to "make cart work."
