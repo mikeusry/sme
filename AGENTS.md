@@ -1,62 +1,19 @@
 # Soul Miner's Eden
 
-65-acre regenerative farm in Bogart, Georgia. This repo is the storefront.
+## Model declaration
+- Codex routine for storefront, Codex complex for Medusa checkout/auth. Claude incumbent for established terminal workflow; focused/complex candidates for approved evaluations. Gemini Review and Fast/Multimodal for content/visual triage; Grok local reviewer for regressions. Resolve role to exact model ID using the single global policy and declare actual running model/effort. Do not activate candidate model changes before approval.
 
-**Cursor reads this file.** Do not treat `README.md`, `ROADMAP.md`, `TODO-NEXT-SESSION.md`, `SESSION_SUMMARY.md`, `HANDOFF.md`, `docker-compose.yml`, or `docs/archive/` as current.
-
-## Live stack (2026-08-31)
-
-| Layer | What is actually running |
-|---|---|
-| Site | https://www.soulminerseden.com (Vercel / Astro 5) |
-| Local | `cd frontend && npm run dev` → http://localhost:4321 |
-| Commerce | Medusa **v2** on Railway: `https://backend-production-2bafd.up.railway.app` |
-| Browser cart | Same-origin `/api/medusa` → Railway. Never call Railway from the browser. |
-| Checkout | Pay at pickup (`pp_system_default`). **No Stripe on the site.** |
-| Images | Cloudinary `southland-organics` / `Soul Miner's/` |
-| Video | MUX |
-
-There is **no `backend/` folder**. `docker-compose.yml` points at a deleted local Medusa. Do not run it. Do not invent localhost:9000.
-
-## Sell path
-
-- Compost is the product. URL: `/products/compost/`. SKU handle: `humus-compost`. **$45 / yard.**
-- A yard is the unit. Do not write explainer pages for free traffic (`/products/compost/` used to be “What is Composting?” — that killed add-to-cart).
-- Homepage must sell compost (mobile: Buy Compost + Call).
-- Next commerce hook is **Stripe**, not another platform.
-
-## Do not
-
-- Launch Chrome / Cursor browser / browser-use against Mike's accounts. He uses **Safari**. Give him the URL.
-- Restore solar-grazing pages. Those routes 301 to `/land-management`.
-- Use the Supabase MCP. Wrong project. Use `npx supabase` if you need it.
-- Stage or commit unless Mike names the files. He commits from the Source Control sidebar.
-
-## Brand
-
-Sibling of Southland Organics, not a sub-brand. Positioning: *A regenerative farm in Bogart, Georgia.*
-
-Read before visual or voice work:
-
-- `frontend/src/brand/BRAND_GUIDE.md`
-- `frontend/src/brand/VOICE_GUIDE.md`
-- `frontend/src/brand/design-tokens.css`
-- `frontend/src/brand/DESIGN_LOG.md`
-
-Skill: `/design` (logo / color / review / check).
+Astro 5 storefront in `frontend/`, Vercel SSR, remote Medusa v2 commerce on Railway. This is the regenerative farm brand; use its own identity. Browser cart requests remain same-origin via `/api/medusa` (`frontend/src/pages/api/medusa/[...path].ts`) and the `frontend/src/lib/medusa-v2.ts` client. There is no local `backend/`. Do not run the obsolete Docker Compose setup.
 
 ## Commands
+- Install frontend dependencies using its lockfile; `npm run dev` or `npm run build` from root delegates to frontend. Alternatively `cd frontend && npm run dev` (port 4321) or `npm run build`.
+- Frontend manifest has no dedicated lint/test/check script. Verify the affected behavior, build, and appropriate Astro validation. Do not claim a test gate that does not exist.
 
-```bash
-cd frontend && npm run dev      # storefront
-cd frontend && npm run build    # Vercel output
-```
+## Commerce and brand
+- Preserve pay-at-pickup checkout, pickup flow, and same-origin commerce proxy. Use current Medusa code and config to verify handle, price and product state before changing or quoting them. Stripe requires explicit approved work; do not enable it based on an old roadmap.
+- Compost is the primary store product. Preserve unit clarity and practical purchase UX. Do not introduce unapproved solar-grazing routes or reroute them without owner approval. Product and pricing decisions must use current source evidence.
+- Read `frontend/src/brand/BRAND_GUIDE.md`, `VOICE_GUIDE.md`, `design-tokens.css`, and `DESIGN_LOG.md` for design work. Farm economics were moved to Mothership `docs/sme/farm`; verify current original. Architecture details in `docs/context/architecture.md` need verification against current frontend; old roadmap, handoff and session summaries are historical.
+- Use correct tenant Supabase project if explicitly needed. No raw credential access or unauthorized production operations. Do not launch Chrome or an automated browser against Mike’s accounts. Respect Mike’s Safari preference and current authorization.
+- Use the shared isolated worktree/PR/Guardian workflow, scoped staging and verified clean-end procedure. Preserve Mike’s right to explicitly take over a commit or review.
 
-Cart client: `frontend/src/lib/medusa-v2.ts`
-Proxy: `frontend/src/pages/api/medusa/[...path].ts`
-
-## Docs that are still useful
-
-- Farm economics → [Mothership](https://github.com/mikeusry/mothership/tree/main/docs/sme/farm) (moved 2026-09-26)
-- `docs/context/architecture.md` — structure (stack table can be stale; this file wins)
-- `frontend/src/brand/` — identity
+Routine low-risk PR merges are permitted only after every required current-head check, independent review and Guardian verdict pass under the approved shared policy. High-risk or uncertain changes require Mike.
